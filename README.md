@@ -33,3 +33,11 @@ Sysmon was already running on my Windows 11 machine, so I configured the Wazuh a
 - How to tell alerts from my own test activity apart from unexpected ones
 
 
+### Detection 1: Repeated failed logins
+I ran `runas` with a wrong password 3 times. Wazuh logged 3 matching alerts within about 10 seconds.
+
+- **Rule:** 60122, "Logon Failure - Unknown user or bad password"
+- **Level:** 5 (low severity on its own)
+- **Pattern:** 3 failures in 10 seconds from the same agent, which is the kind of burst an analyst would check for brute force
+
+![Failed logins in Wazuh](/04-failed-login.png)
