@@ -15,6 +15,8 @@ Problem solved: the agent install failed silently at first because PowerShell wa
 ## Day 3: Sysmon logs and first alerts
 Sysmon was already running on my Windows 11 machine, so I configured the Wazuh agent to collect the Sysmon event channel. I then generated test activity and investigated what Wazuh detected.
 
+![Collection of sysmon](/03-wazuh-threathunting-dashboard.png)
+
 **Activity I ran:**
 - Failed logins using `runas` with a wrong password
 - Discovery commands: `whoami /all`, `net user`, `ipconfig /all`
@@ -30,4 +32,4 @@ Sysmon was already running on my Windows 11 machine, so I configured the Wazuh a
 - How to read rule level, rule ID and MITRE tags in an alert
 - How to tell alerts from my own test activity apart from unexpected ones
 
-![Collection of sysmon](/03-wazuh-threathunting-dashboard.png)
+
