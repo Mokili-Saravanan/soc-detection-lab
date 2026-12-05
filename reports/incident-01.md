@@ -19,7 +19,7 @@ Wazuh raised rule 92213, "Executable file dropped in folder commonly used by mal
 - Parent process: [parentImage, or "not shown"]
 - MITRE ATT&CK: [rule.mitre.id and technique]
 
-![High severity alerts](../05-high-severity-alerts.png)
+![High severity alerts](../images/05-high-severity-alerts.png)
 
 ## Analysis
 [ did I download or install this file myself? Is the creating program a normal Windows or browser process? Is the file name one I recognise?]
