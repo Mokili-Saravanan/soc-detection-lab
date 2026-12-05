@@ -3,19 +3,19 @@
 ## Day 1: Wazuh installed
 Wazuh is installed and the dashboard is running. No agents are connected yet, so the next step is adding a Windows machine.
 
-![Wazuh dashboard](/01-wazuh-dashboard.png)
+![Wazuh dashboard](/images/01-wazuh-dashboard.png)
 
 ## Day 2: Agent connected
 Installed the Wazuh agent on my Windows 11 machine and enrolled it with the manager. The dashboard shows the agent as Active.
 
-![Agent connected](/02-agent-connected.png)
+![Agent connected](/images/02-agent-connected.png)
 
 Problem solved: the agent install failed silently at first because PowerShell wasn't running as Administrator.
 
 ## Day 3: Sysmon logs and first alerts
 Sysmon was already running on my Windows 11 machine, so I configured the Wazuh agent to collect the Sysmon event channel. I then generated test activity and investigated what Wazuh detected.
 
-![Collection of sysmon](/03-wazuh-threathunting-dashboard.png)
+![Collection of sysmon](/images/03-wazuh-threathunting-dashboard.png)
 
 **Activity I ran:**
 - Failed logins using `runas` with a wrong password
@@ -40,4 +40,4 @@ I ran `runas` with a wrong password 3 times. Wazuh logged 3 matching alerts with
 - **Level:** 5 (low severity on its own)
 - **Pattern:** 3 failures in 10 seconds from the same agent, which is the kind of burst an analyst would check for brute force
 
-![Failed logins in Wazuh](/04-failed-login.png)
+![Failed logins in Wazuh](/images/04-failed-login.png)
